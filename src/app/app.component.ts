@@ -1,40 +1,149 @@
-import { Component, OnInit } from '@angular/core';
-import { TranslateService } from '@ngx-translate/core';
+import { Component, OnInit, signal, computed } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { TranslateModule, TranslateService } from '@ngx-translate/core';
 import { GasStation, ChargePoint, FilterState } from './models/models';
 import { DataService } from './services/data.service';
+import { MapComponent } from './components/map/map.component';
+import { FiltersComponent } from './components/filters/filters.component';
+import { LanguageSelectorComponent } from './components/language-selector/language-selector.component';
 
 @Component({
   selector: 'app-root',
-  templateUrl: './app.component.html',
-  styleUrls: ['./app.component.css']
+  imports: [
+    CommonModule,
+    TranslateModule,
+    MapComponent,
+    FiltersComponent,
+    LanguageSelectorComponent
+  ],
+  template: `
+    <div class="app-container">
+      <app-language-selector 
+        (languageChange)="changeLanguage($event)">
+      </app-language-selector>
+
+      <app-filters
+        [gasStations]="gasStations()"
+        [chargePoints]="chargePoints()"
+        [filters]="filters()"
+        (filtersChange)="onFiltersChange($event)">
+      </app-filters>
+
+      @if (loading()) {
+        <div class="loading">
+          {{ 'LOADING.DATA' | translate }}
+        </div>
+      }
+
+      <app-map
+        [gasStations]="filteredGasStations()"
+        [chargePoints]="filteredChargePoints()"
+        [showGasStations]="filters().showGasStations"
+        [showChargePoints]="filters().showChargePoints">
+      </app-map>
+    </div>
+  `,
+  styles: [`
+    .app-container {
+      width: 100%;
+      height: 100vh;
+      position: relative;
+    }
+
+    .loading {
+      position: absolute;
+      top: 70px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: white;
+      padding: 10px 20px;
+      border-radius: 5px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      z-index: 1000;
+    }
+  `]
 })
 export class AppComponent implements OnInit {
-  title = 'gasolineras-euskadi';
+  gasStations = signal<GasStation[]>([]);
+  chargePoints = signal<ChargePoint[]>([]);
   
-  gasStations: GasStation[] = [];
-  chargePoints: ChargePoint[] = [];
-  filteredGasStations: GasStation[] = [];
-  filteredChargePoints: ChargePoint[] = [];
-  
-  filters: FilterState = {
+  filters = signal<FilterState>({
     showGasStations: true,
     showChargePoints: true,
     province: 'todas',
     municipality: 'todos',
     fuelType: 'todos',
     chargePower: 'todas'
-  };
+  });
   
-  loading = true;
+  loading = signal(true);
+
+  filteredGasStations = computed(() => {
+    const currentFilters = this.filters();
+    const stations = this.gasStations();
+
+    if (currentFilters.fuelType === 'ninguno') {
+      return [];
+    }
+
+    return stations.filter(station => {
+      let matches = true;
+      
+      if (currentFilters.province !== 'todas') {
+        matches = matches && station.provincia === currentFilters.province;
+      }
+      
+      if (currentFilters.municipality !== 'todos') {
+        matches = matches && station.municipio === currentFilters.municipality;
+      }
+      
+      if (currentFilters.fuelType !== 'todos') {
+        if (currentFilters.fuelType === 'gasoleoA') {
+          matches = matches && !!station.precioGasoleoA;
+        } else if (currentFilters.fuelType === 'gasolina95') {
+          matches = matches && !!station.precioGasolina95;
+        } else if (currentFilters.fuelType === 'gasolina98') {
+          matches = matches && !!station.precioGasolina98;
+        }
+      }
+      
+      return matches;
+    });
+  });
+
+  filteredChargePoints = computed(() => {
+    const currentFilters = this.filters();
+    const points = this.chargePoints();
+
+    return points.filter(point => {
+      let matches = true;
+      
+      if (currentFilters.province !== 'todas') {
+        matches = matches && this.isInProvince(point.town, currentFilters.province);
+      }
+      
+      if (currentFilters.municipality !== 'todos') {
+        matches = matches && point.town === currentFilters.municipality;
+      }
+      
+      if (currentFilters.chargePower !== 'todas') {
+        const hasFastCharge = point.connections.some(c => c.powerKW >= 50);
+        if (currentFilters.chargePower === 'rapida') {
+          matches = matches && hasFastCharge;
+        } else {
+          matches = matches && !hasFastCharge;
+        }
+      }
+      
+      return matches;
+    });
+  });
 
   constructor(
     private translate: TranslateService,
     private dataService: DataService
   ) {
-    // Configurar idiomas disponibles
     this.translate.addLangs(['es', 'eu', 'en']);
-    
-    // Establecer idioma por defecto
     const browserLang = this.translate.getBrowserLang();
     const defaultLang = ['es', 'eu', 'en'].includes(browserLang || '') ? browserLang : 'eu';
     this.translate.setDefaultLang(defaultLang || 'eu');
@@ -47,86 +156,24 @@ export class AppComponent implements OnInit {
 
   async loadData() {
     try {
-      this.loading = true;
+      this.loading.set(true);
       
-      // Cargar gasolineras
-      this.gasStations = await this.dataService.loadGasStations();
+      const [stations, points] = await Promise.all([
+        this.dataService.loadGasStations(),
+        this.dataService.loadChargePoints()
+      ]);
       
-      // Cargar puntos de recarga
-      this.chargePoints = await this.dataService.loadChargePoints();
-      
-      this.loading = false;
-      this.applyFilters();
+      this.gasStations.set(stations);
+      this.chargePoints.set(points);
+      this.loading.set(false);
     } catch (error) {
       console.error('Error loading data:', error);
-      this.loading = false;
+      this.loading.set(false);
     }
   }
 
-  onFiltersChange(filters: FilterState) {
-    this.filters = filters;
-    this.applyFilters();
-  }
-
-  applyFilters() {
-    // Filtrar gasolineras
-    if (this.filters.fuelType === 'ninguno') {
-      this.filteredGasStations = [];
-    } else {
-      this.filteredGasStations = this.gasStations.filter(station => {
-        let matches = true;
-        
-        // Filtrar por provincia
-        if (this.filters.province !== 'todas') {
-          matches = matches && station.provincia === this.filters.province;
-        }
-        
-        // Filtrar por municipio
-        if (this.filters.municipality !== 'todos') {
-          matches = matches && station.municipio === this.filters.municipality;
-        }
-        
-        // Filtrar por tipo de combustible
-        if (this.filters.fuelType !== 'todos') {
-          if (this.filters.fuelType === 'gasoleoA') {
-            matches = matches && !!station.precioGasoleoA;
-          } else if (this.filters.fuelType === 'gasolina95') {
-            matches = matches && !!station.precioGasolina95;
-          } else if (this.filters.fuelType === 'gasolina98') {
-            matches = matches && !!station.precioGasolina98;
-          }
-        }
-        
-        return matches;
-      });
-    }
-    
-    // Filtrar puntos de recarga
-    this.filteredChargePoints = this.chargePoints.filter(point => {
-      let matches = true;
-      
-      // Filtrar por provincia (basado en municipio conocido)
-      if (this.filters.province !== 'todas') {
-        matches = matches && this.isInProvince(point.town, this.filters.province);
-      }
-      
-      // Filtrar por municipio
-      if (this.filters.municipality !== 'todos') {
-        matches = matches && point.town === this.filters.municipality;
-      }
-      
-      // Filtrar por potencia
-      if (this.filters.chargePower !== 'todas') {
-        const hasFastCharge = point.connections.some(c => c.powerKW >= 50);
-        if (this.filters.chargePower === 'rapida') {
-          matches = matches && hasFastCharge;
-        } else {
-          matches = matches && !hasFastCharge;
-        }
-      }
-      
-      return matches;
-    });
+  onFiltersChange(newFilters: FilterState) {
+    this.filters.set(newFilters);
   }
 
   private isInProvince(town: string, province: string): boolean {
