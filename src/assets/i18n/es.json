@@ -1,0 +1,62 @@
+{
+    "APP": {
+      "TITLE": "Gasolineras y Puntos de Recarga - País Vasco"
+    },
+    "FILTERS": {
+      "TITLE": "Filtros de búsqueda",
+      "GAS_STATIONS": "Gasolineras",
+      "CHARGE_POINTS": "Puntos de recarga",
+      "PROVINCE": "Provincia",
+      "MUNICIPALITY": "Municipio",
+      "FUEL_TYPE": "Tipo de combustible",
+      "CHARGE_POWER": "Potencia recarga",
+      "ALL": "Todas",
+      "ALL_MASCULINE": "Todos",
+      "NONE": "Ninguno (solo recarga)",
+      "SELECT_PROVINCE": "Selecciona primero una provincia",
+      "DIESEL_A": "Gasóleo A",
+      "GASOLINE_95": "Gasolina 95",
+      "GASOLINE_98": "Gasolina 98",
+      "FAST": "Rápida (≥50kW)",
+      "SLOW": "Lenta (<50kW)"
+    },
+    "PROVINCES": {
+      "ALAVA": "Álava",
+      "BIZKAIA": "Bizkaia",
+      "GIPUZKOA": "Gipuzkoa"
+    },
+    "LEGEND": {
+      "TITLE": "Leyenda",
+      "GAS_STATION": "Gasolinera",
+      "CHARGE_POINT": "Punto de recarga eléctrica"
+    },
+    "LOADING": {
+      "DATA": "Cargando datos...",
+      "GAS_STATIONS": "Cargando gasolineras...",
+      "CHARGE_POINTS": "Cargando puntos de recarga eléctrica..."
+    },
+    "RESULTS": {
+      "SHOWING": "Mostrando",
+      "GAS_STATIONS": "gasolinera",
+      "GAS_STATIONS_PLURAL": "gasolineras",
+      "CHARGE_POINTS": "punto de recarga",
+      "CHARGE_POINTS_PLURAL": "puntos de recarga",
+      "AND": "y",
+      "NO_RESULTS": "No se muestran resultados - Marca al menos una opción",
+      "NO_MATCHES": "No hay estaciones ni puntos de recarga que cumplan los criterios de búsqueda"
+    },
+    "POPUP": {
+      "ADDRESS": "Dirección",
+      "MUNICIPALITY": "Municipio",
+      "PROVINCE": "Provincia",
+      "SCHEDULE": "Horario",
+      "UPDATED": "Actualizado",
+      "OPERATOR": "Operador",
+      "ACCESS": "Acceso",
+      "CONNECTORS": "Conectores",
+      "UNKNOWN": "Desconocido",
+      "NOT_AVAILABLE": "N/D",
+      "NO_NAME": "Sin nombre",
+      "CHARGE_POINT": "Punto de recarga"
+    }
+  }

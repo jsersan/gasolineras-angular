@@ -1,0 +1,62 @@
+{
+    "APP": {
+      "TITLE": "Gas Stations and Charging Points - Basque Country"
+    },
+    "FILTERS": {
+      "TITLE": "Search filters",
+      "GAS_STATIONS": "Gas stations",
+      "CHARGE_POINTS": "Charging points",
+      "PROVINCE": "Province",
+      "MUNICIPALITY": "Municipality",
+      "FUEL_TYPE": "Fuel type",
+      "CHARGE_POWER": "Charging power",
+      "ALL": "All",
+      "ALL_MASCULINE": "All",
+      "NONE": "None (charging only)",
+      "SELECT_PROVINCE": "Select a province first",
+      "DIESEL_A": "Diesel A",
+      "GASOLINE_95": "Gasoline 95",
+      "GASOLINE_98": "Gasoline 98",
+      "FAST": "Fast (≥50kW)",
+      "SLOW": "Slow (<50kW)"
+    },
+    "PROVINCES": {
+      "ALAVA": "Álava",
+      "BIZKAIA": "Biscay",
+      "GIPUZKOA": "Gipuzkoa"
+    },
+    "LEGEND": {
+      "TITLE": "Legend",
+      "GAS_STATION": "Gas station",
+      "CHARGE_POINT": "Electric charging point"
+    },
+    "LOADING": {
+      "DATA": "Loading data...",
+      "GAS_STATIONS": "Loading gas stations...",
+      "CHARGE_POINTS": "Loading electric charging points..."
+    },
+    "RESULTS": {
+      "SHOWING": "Showing",
+      "GAS_STATIONS": "gas station",
+      "GAS_STATIONS_PLURAL": "gas stations",
+      "CHARGE_POINTS": "charging point",
+      "CHARGE_POINTS_PLURAL": "charging points",
+      "AND": "and",
+      "NO_RESULTS": "No results shown - Select at least one option",
+      "NO_MATCHES": "There are no stations or charging points that meet the search criteria"
+    },
+    "POPUP": {
+      "ADDRESS": "Address",
+      "MUNICIPALITY": "Municipality",
+      "PROVINCE": "Province",
+      "SCHEDULE": "Schedule",
+      "UPDATED": "Updated",
+      "OPERATOR": "Operator",
+      "ACCESS": "Access",
+      "CONNECTORS": "Connectors",
+      "UNKNOWN": "Unknown",
+      "NOT_AVAILABLE": "N/A",
+      "NO_NAME": "No name",
+      "CHARGE_POINT": "Charging point"
+    }
+  }

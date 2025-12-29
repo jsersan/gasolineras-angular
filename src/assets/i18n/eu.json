@@ -1,0 +1,62 @@
+{
+    "APP": {
+      "TITLE": "Gasolindegiak eta Karga-puntuak - Euskadi"
+    },
+    "FILTERS": {
+      "TITLE": "Bilaketa-iragazkiak",
+      "GAS_STATIONS": "Gasolindegiak",
+      "CHARGE_POINTS": "Karga-puntuak",
+      "PROVINCE": "Probintzia",
+      "MUNICIPALITY": "Udalerria",
+      "FUEL_TYPE": "Erregai mota",
+      "CHARGE_POWER": "Karga-potentzia",
+      "ALL": "Denak",
+      "ALL_MASCULINE": "Guztiak",
+      "NONE": "Bat ere ez (karga bakarrik)",
+      "SELECT_PROVINCE": "Hautatu probintzia lehenengo",
+      "DIESEL_A": "A Gasolioa",
+      "GASOLINE_95": "95 Gasolina",
+      "GASOLINE_98": "98 Gasolina",
+      "FAST": "Azkarra (≥50kW)",
+      "SLOW": "Motela (<50kW)"
+    },
+    "PROVINCES": {
+      "ALAVA": "Araba",
+      "BIZKAIA": "Bizkaia",
+      "GIPUZKOA": "Gipuzkoa"
+    },
+    "LEGEND": {
+      "TITLE": "Legenda",
+      "GAS_STATION": "Gasolindegia",
+      "CHARGE_POINT": "Karga-puntu elektrikoa"
+    },
+    "LOADING": {
+      "DATA": "Datuak kargatzen...",
+      "GAS_STATIONS": "Gasolindegiak kargatzen...",
+      "CHARGE_POINTS": "Karga-puntu elektrikoak kargatzen..."
+    },
+    "RESULTS": {
+      "SHOWING": "Erakusten",
+      "GAS_STATIONS": "gasolindegia",
+      "GAS_STATIONS_PLURAL": "gasolindegiak",
+      "CHARGE_POINTS": "karga-puntu",
+      "CHARGE_POINTS_PLURAL": "karga-puntuak",
+      "AND": "eta",
+      "NO_RESULTS": "Ez dira emaitzarik erakusten - Markatu gutxienez aukera bat",
+      "NO_MATCHES": "Ez dago bilaketa-irizpideak betetzen dituen estaziorik edo karga-punturik"
+    },
+    "POPUP": {
+      "ADDRESS": "Helbidea",
+      "MUNICIPALITY": "Udalerria",
+      "PROVINCE": "Probintzia",
+      "SCHEDULE": "Ordutegia",
+      "UPDATED": "Eguneratua",
+      "OPERATOR": "Operadorea",
+      "ACCESS": "Sarbidea",
+      "CONNECTORS": "Konektoreak",
+      "UNKNOWN": "Ezezaguna",
+      "NOT_AVAILABLE": "E/E",
+      "NO_NAME": "Izenik gabe",
+      "CHARGE_POINT": "Karga-puntua"
+    }
+  }

@@ -1,0 +1,27 @@
+<div class="app-container">
+  <!-- Selector de idioma -->
+  <app-language-selector 
+    (languageChange)="changeLanguage($event)">
+  </app-language-selector>
+
+  <!-- Panel de filtros -->
+  <app-filters
+    [gasStations]="gasStations"
+    [chargePoints]="chargePoints"
+    [filters]="filters"
+    (filtersChange)="onFiltersChange($event)">
+  </app-filters>
+
+  <!-- Indicador de carga -->
+  <div *ngIf="loading" class="loading">
+    {{ 'LOADING.DATA' | translate }}
+  </div>
+
+  <!-- Mapa -->
+  <app-map
+    [gasStations]="filteredGasStations"
+    [chargePoints]="filteredChargePoints"
+    [showGasStations]="filters.showGasStations"
+    [showChargePoints]="filters.showChargePoints">
+  </app-map>
+</div>
